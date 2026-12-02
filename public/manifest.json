@@ -1,0 +1,12 @@
+{
+  "name": "AquaShine Car Wash",
+  "short_name": "AquaShine",
+  "description": "Rezervo shërbimin tënd të larjes së veturës.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#071b33",
+  "theme_color": "#071b33",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
