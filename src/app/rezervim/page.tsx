@@ -38,6 +38,10 @@ function ReservationForm() {
     const formElement = event.currentTarget;
     setError("");
     setSuccess("");
+    if (!navigator.onLine) {
+      setError("Për të regjistruar rezervimin në databazë nevojitet lidhje me internetin.");
+      return;
+    }
     const form = new FormData(event.currentTarget);
     const data = Object.fromEntries(form.entries()) as Record<string, string>;
 

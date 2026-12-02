@@ -42,4 +42,5 @@ Importo projektin në Vercel dhe shto `DATABASE_URL`, `ADMIN_PASSWORD` dhe `SESS
 - Klienti i gjen rezervimet nga pajisje të tjera duke kërkuar me numrin e telefonit të përdorur në rezervim. Kjo nuk është verifikim i pronësisë së numrit.
 - Paneli i pronarit përdor cookie sesioni `HttpOnly`, `SameSite=Strict`, të nënshkruar nga serveri. Ndrysho të dyja vlerat `ADMIN_PASSWORD` dhe `SESSION_SECRET` nëse zbulohen.
 - Rezervimet dhe statuset sinkronizohen përmes Neon. Kërkohet internet për leximin dhe ndryshimin e të dhënave; përgjigjet e API-së nuk ruhen në cache offline.
+- Për offline: hape aplikacionin me internet pasi të jetë publikuar, prit të ngarkohen shërbimet dhe instaloje/hape PWA-në online të paktën një herë që të ruhen faqet dhe shërbimet e fundit. Pa internet hapet kopja e fundit e ruajtur dhe shërbimet e cache-uara; rezervimet kërkojnë internet.
 - Të dhënat e vjetra demo të ruajtura në `localStorage` nuk transferohen automatikisht në Neon.

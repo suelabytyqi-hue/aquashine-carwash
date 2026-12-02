@@ -16,8 +16,14 @@ const icons = [CarFront, Sparkles, ShieldCheck];
 export default function ServicesSection() {
   const [services, setServices] = useState<Service[]>([]);
   const [error, setError] = useState("");
+  const [offline, setOffline] = useState(false);
 
   useEffect(() => {
+    const updateConnection = () => setOffline(!navigator.onLine);
+    updateConnection();
+    window.addEventListener("online", updateConnection);
+    window.addEventListener("offline", updateConnection);
+
     fetch("/api/services", { cache: "no-store" })
       .then(async (response) => {
         const result: unknown = await response.json();
@@ -30,6 +36,11 @@ export default function ServicesSection() {
         setServices(result as Service[]);
       })
       .catch((cause: unknown) => setError(cause instanceof Error ? cause.message : "Shërbimet nuk mund të ngarkohen."));
+
+    return () => {
+      window.removeEventListener("online", updateConnection);
+      window.removeEventListener("offline", updateConnection);
+    };
   }, []);
 
   return (
@@ -40,6 +51,7 @@ export default function ServicesSection() {
           <h2>Zgjedh kujdesin që i nevojitet veturës</h2>
           <p>Çmimet janë shembullore dhe mund të përditësohen sipas shërbimit real.</p>
         </div>
+        {offline && <p className="offline-note" role="status">Je offline. Po shfaqen shërbimet e fundit të ruajtura në këtë pajisje. Për rezervim nevojitet interneti.</p>}
         {error ? <p className="form-error" role="status">{error}</p> : services.length === 0 ? (
           <p className="empty-state">Po ngarkohen shërbimet...</p>
         ) : (
