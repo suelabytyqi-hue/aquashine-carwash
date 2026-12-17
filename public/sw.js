@@ -1,4 +1,4 @@
-const CACHE = "aquashine-v3";
+const CACHE = "aquashine-v4";
 const OFFLINE_URLS = ["/", "/rezervimet", "/rezervim", "/admin"];
 const SERVICES_URL = "/api/services";
 
