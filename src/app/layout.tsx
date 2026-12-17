@@ -6,10 +6,21 @@ export const metadata: Metadata = {
   title: "AquaShine Car Wash",
   description: "Rezervo shërbimin profesional për larjen e veturës.",
   manifest: "/manifest.json",
+  applicationName: "AquaShine",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "AquaShine",
+  },
+  formatDetection: {
+    telephone: false,
+  },
 };
 
 export const viewport: Viewport = {
   themeColor: "#071b33",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
